@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promocionales Cruz del Sur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0f0f;
+      --cream: #f5f0e8;
+      --gold: #d4a843;
+      --gold-light: #f0cb6f;
+      --rust: #c94a2a;
+      --teal: #1a6b6b;
+      --wa: #25D366;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(15,15,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,168,67,0.3);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .nav-cta {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--wa);
+      color: white;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 40px 60px;
+      background: var(--ink);
+    }
+    /* Diagonal stripe texture */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent 0px,
+        transparent 30px,
+        rgba(212,168,67,0.04) 30px,
+        rgba(212,168,67,0.04) 31px
+      );
+    }
+    /* Bottom curve */
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 860px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 16px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.9;
+      color: white;
+      letter-spacing: 0.02em;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      margin-top: 40px;
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      color: white;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      padding: 14px 32px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: white; transform: translateY(-2px); }
+
+    /* Scroll badge */
+    .scroll-badge {
+      position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: pulse 2s infinite;
+    }
+    .scroll-badge::after {
+      content: '';
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    }
+
+    /* ── NÚMEROS ── */
+    .stats {
+      background: var(--teal);
+      padding: 50px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    /* ── PRODUCTOS ── */
+    .products {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 56px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    @media (max-width: 700px) { .product-grid { grid-template-columns: 1fr; } }
+
+    .product-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+      cursor: pointer;
+    }
+    .product-item img {
+      width: 100%; height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: saturate(0.7);
+    }
+    .product-item:hover img { transform: scale(1.07); filter: saturate(1); }
+
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,15,15,0.85) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px;
+    }
+    .product-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: white;
+      line-height: 1;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+    .product-tag {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .product-item:hover .product-tag { transform: translateY(0); opacity: 1; }
+
+    /* ── PROCESO ── */
+    .process {
+      background: var(--ink);
+      padding: 90px 40px;
+      color: white;
+    }
+    .process-inner { max-width: 1100px; margin: 0 auto; }
+    .process .section-label { color: var(--gold); }
+    .process .section-title { color: white; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .step { position: relative; padding-left: 0; }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(212,168,67,0.15);
+      line-height: 1;
+      margin-bottom: -16px;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      color: white;
+    }
+    .step-body {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .step-line {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      padding: 100px 40px;
+      text-align: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'PERSONALIZA';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 16rem);
+      letter-spacing: 0.05em;
+      color: rgba(15,15,15,0.04);
+      white-space: nowrap;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-section .section-title { margin-bottom: 16px; }
+    .cta-section p {
+      font-size: 1rem;
+      color: rgba(15,15,15,0.55);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    .wa-big {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--wa);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 18px 40px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 12px 40px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-big:hover { transform: translateY(-3px); box-shadow: 0 18px 50px rgba(37,211,102,0.45); }
+    .wa-big svg { width: 22px; height: 22px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px;
+      background: var(--wa);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+      animation: waPulse 2.5s infinite;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; } 50% { opacity: 0.7; }
+    }
+    @keyframes waPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      70%  { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cruz del Sur</div>
+  <a href="https://wa.me/523123261757" class="nav-cta" target="_blank">
+    Cotizar ahora →
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Promocionales · Personalización</div>
+    <h1>TUS IDEAS<br><span>EN OBJETO</span></h1>
+    <p class="hero-sub">Tazas, playeras, gorras y más — diseñadas para impactar.<br>Calidad de impresión que representa tu marca.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Ver productos</a>
+      <a href="https://wa.me/523123261757" class="btn-ghost" target="_blank">Pedir cotización</a>
+    </div>
+  </div>
+  <div class="scroll-badge">Explorar</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div>
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Clientes satisfechos</div>
+  </div>
+  <div>
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Años de experiencia</div>
+  </div>
+  <div>
+    <div class="stat-num">30+</div>
+    <div class="stat-label">Tipos de producto</div>
+  </div>
+  <div>
+    <div class="stat-num">24h</div>
+    <div class="stat-label">Respuesta de cotización</div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section class="products" id="productos">
+  <div class="section-label">Catálogo</div>
+  <div class="section-title">Nuestros<br>Productos</div>
+
+  <div class="product-grid">
+    <div class="product-item">
+      <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&q=80" alt="Tazas personalizadas">
+      <div class="product-overlay">
+        <div class="product-num">01</div>
+        <div class="product-name">Tazas</div>
+        <div class="product-desc">Diseños únicos para regalos corporativos o uso personal.</div>
+        <span class="product-tag">Cotizar →</span>
+      </div>
+    </div>
+    <div class="product-item">
+      <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80" alt="Playeras personalizadas">
+      <div class="product-overlay">
+        <div class="product-num">02</div>
+        <div class="product-name">Playeras</div>
+        <div class="product-desc">Estampados de alta resolución. Perfectas para uniformes y eventos.</div>
+        <span class="product-tag">Cotizar →</span>
+      </div>
+    </div>
+    <div class="product-item">
+      <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80" alt="Gorras personalizadas">
+      <div class="product-overlay">
+        <div class="product-num">03</div>
+        <div class="product-name">Gorras</div>
+        <div class="product-desc">Bordado o serigrafía. Ideales para marcas y merchandising.</div>
+        <span class="product-tag">Cotizar →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process">
+  <div class="process-inner">
+    <div class="section-label">¿Cómo funciona?</div>
+    <div class="section-title">En 4 pasos<br>sencillos</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+        <div class="step-title">Contáctanos</div>
+        <div class="step-body">Escríbenos por WhatsApp con tu idea o producto de interés.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+        <div class="step-title">Cotización</div>
+        <div class="step-body">Te enviamos precios y tiempos de entrega en menos de 24 horas.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-line"></div>
+        <div class="step-title">Diseño</div>
+        <div class="step-body">Ajustamos el arte a tu gusto hasta que quede perfecto.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-line"></div>
+        <div class="step-title">Entrega</div>
+        <div class="step-body">Producción y entrega en los tiempos acordados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="section-label">¡Listo para empezar?</div>
+  <div class="section-title">Hablemos<br>por WhatsApp</div>
+  <p>Cotiza sin compromiso. Respondemos rápido.</p>
+  <a href="https://wa.me/523123261757" class="wa-big" target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.18a.75.75 0 0 0 .916.917l5.353-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.374l-.36-.213-3.727 1.03 1.04-3.624-.234-.374A9.818 9.818 0 1 1 12 21.818z"/>
+    </svg>
+    Escríbenos al 312 326 1757
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <span>Promocionales Cruz del Sur</span> · Todos los derechos reservados
+</footer>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/523123261757" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.18a.75.75 0 0 0 .916.917l5.353-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.374l-.36-.213-3.727 1.03 1.04-3.624-.234-.374A9.818 9.818 0 1 1 12 21.818z"/>
+  </svg>
+</a>
+
+</body>
+</html>
